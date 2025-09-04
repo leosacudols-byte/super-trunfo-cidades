@@ -1,0 +1,66 @@
+#include <stdio.h>
+
+// Estrutura que representa uma carta de cidade
+struct CartaCidade {
+    char estado[3];              // Ex: "SP"
+    char codigo[5];              // Ex: "A01"
+    char nome[50];               // Nome da cidade
+    int populacao;               // Habitantes
+    float pib;                   // PIB em bilhões
+    float area;                  // Área em km²
+    int pontos_turisticos;       // Número de pontos turísticos
+    float densidade_populacional;
+    float pib_per_capita;
+};
+
+// Função para cadastrar uma carta
+void cadastrarCarta(struct CartaCidade *carta) {
+    printf("Digite o estado (ex: SP): ");
+    scanf("%2s", carta->estado);
+
+    printf("Digite o código da carta (ex: A01): ");
+    scanf("%4s", carta->codigo);
+
+    printf("Digite o nome da cidade: ");
+    scanf(" %[^\n]", carta->nome); // Lê até o ENTER
+
+    printf("Digite a população: ");
+    scanf("%d", &carta->populacao);
+
+    printf("Digite o PIB (em bilhões): ");
+    scanf("%f", &carta->pib);
+
+    printf("Digite a área (em km²): ");
+    scanf("%f", &carta->area);
+
+    printf("Digite o número de pontos turísticos: ");
+    scanf("%d", &carta->pontos_turisticos);
+
+    // Calculando propriedades derivadas
+    carta->densidade_populacional = carta->populacao / carta->area;
+    carta->pib_per_capita = (carta->pib * 1000000000) / carta->populacao; 
+    // Multiplica PIB por 1 bi para converter para valor absoluto
+}
+
+// Função para exibir os dados da carta
+void exibirCarta(struct CartaCidade carta) {
+    printf("\n--- Carta da Cidade ---\n");
+    printf("Estado: %s\n", carta.estado);
+    printf("Código: %s\n", carta.codigo);
+    printf("Cidade: %s\n", carta.nome);
+    printf("População: %d\n", carta.populacao);
+    printf("PIB: %.2f bilhões\n", carta.pib);
+    printf("Área: %.2f km²\n", carta.area);
+    printf("Pontos Turísticos: %d\n", carta.pontos_turisticos);
+    printf("Densidade Populacional: %.2f hab/km²\n", carta.densidade_populacional);
+    printf("PIB per Capita: R$ %.2f\n", carta.pib_per_capita);
+}
+
+int main() {
+    struct CartaCidade carta1;
+
+    cadastrarCarta(&carta1);
+    exibirCarta(carta1);
+
+    return 0;
+}
